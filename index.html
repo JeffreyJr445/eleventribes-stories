@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eleven Tribes — Complete Stories Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A96E;--gold-light:#E8D5B0;--gold-faint:#F5EDD8;--dark:#1A1612;--dark-2:#2C2620;--dark-3:#3D342A;--mid:#7A6A58;--light:#F9F4EC;--white:#FDFAF5;--border:rgba(201,169,110,0.2);--border-strong:rgba(201,169,110,0.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--dark);font-size:14px;line-height:1.6}
+.page{max-width:980px;margin:0 auto;padding:2rem 1.75rem 4rem}
+.header{text-align:center;padding:2.5rem 0 2rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.header-eyebrow{font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.875rem}
+.header h1{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:500;color:var(--dark);line-height:1.15;margin-bottom:.625rem}
+.header h1 em{font-style:italic;color:var(--gold)}
+.header p{font-size:13px;color:var(--mid);max-width:540px;margin:0 auto;line-height:1.7}
+.tab-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.75rem}
+.tab-btn{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;background:transparent;border:1px solid var(--border-strong);color:var(--mid);padding:6px 14px;border-radius:2px;cursor:pointer;transition:all .18s}
+.tab-btn:hover{background:var(--gold-faint);color:var(--dark)}
+.tab-btn.active{background:var(--dark);color:var(--gold-light);border-color:var(--dark)}
+.section{display:none}.section.active{display:block}
+.sec-intro{margin-bottom:1.5rem}
+.sec-intro h2{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;color:var(--dark);margin-bottom:.35rem}
+.sec-intro p{font-size:13px;color:var(--mid);max-width:640px;line-height:1.7}
+.sub-h{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--dark);margin:1.75rem 0 .875rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:1.5rem}
+.stat-card{background:var(--gold-faint);border:1px solid var(--border);border-radius:4px;padding:.875rem;text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;color:var(--dark);display:block;margin-bottom:3px}
+.stat-lbl{font-size:11px;color:var(--mid);line-height:1.4}
+/* RULE CARDS */
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-bottom:1.5rem}
+.rule-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1rem 1.125rem}
+.rule-n{font-size:10px;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.rule-t{font-size:14px;font-weight:500;color:var(--dark);margin-bottom:5px}
+.rule-b{font-size:12px;color:var(--mid);line-height:1.55}
+/* FILTERS */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.125rem}
+.fb{background:transparent;border:1px solid var(--border-strong);border-radius:20px;padding:4px 11px;font-size:11px;color:var(--mid);cursor:pointer;transition:all .15s}
+.fb:hover{background:var(--gold-faint)}
+.fb.on{background:var(--dark);color:var(--gold-light);border-color:var(--dark)}
+/* IDEA CARDS */
+.idea-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:10px}
+.idea-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.125rem}
+.idea-card.hide{display:none}
+.idea-p{font-size:10px;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.idea-t{font-size:14px;font-weight:500;color:var(--dark);margin-bottom:5px}
+.idea-h{font-size:12px;color:var(--mid);line-height:1.5;margin-bottom:6px}
+.idea-fmt{font-size:11px;background:var(--gold-faint);border-radius:2px;padding:2px 7px;color:var(--mid);display:inline-block;margin-bottom:6px;border:1px solid var(--border)}
+.idea-cta{font-size:11px;color:var(--mid);border-top:1px solid var(--border);padding-top:6px;margin-top:6px;line-height:1.5}
+.idea-cta strong{color:var(--dark);font-weight:500}
+/* PLAY GROUP */
+.play-group{margin-bottom:2.25rem}
+.pg-header{display:flex;align-items:flex-start;gap:.875rem;border-left:3px solid var(--gold);padding-left:.875rem;margin-bottom:1rem}
+.pg-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;color:var(--dark)}
+.pg-desc{font-size:12px;color:var(--mid);margin-top:2px;line-height:1.5}
+.pg-tag{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;background:var(--gold-faint);color:var(--gold);border:1px solid var(--border-strong);padding:3px 8px;border-radius:2px;white-space:nowrap;flex-shrink:0;margin-top:3px}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.topic-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:.875rem}
+.topic-lbl{font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+.topic-item{font-size:12px;color:var(--dark);padding:4px 0;border-bottom:1px solid var(--border);line-height:1.45}
+.topic-item:last-child{border-bottom:none;padding-bottom:0}
+/* RHYTHM */
+.day-row{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:.75rem 0;border-bottom:1px solid var(--border);align-items:start}
+.day-row:last-child{border-bottom:none}
+.day-lbl{font-size:13px;font-weight:500;color:var(--dark)}
+.day-en{font-size:11px;color:var(--mid);margin-top:2px;line-height:1.4}
+.day-slots{display:flex;flex-direction:column;gap:5px}
+.slot{background:var(--gold-faint);border-radius:3px;padding:6px 10px;border:1px solid var(--border)}
+.slot-n{font-size:10px;font-weight:500;color:var(--gold);margin-bottom:2px}
+.slot-t{font-size:12px;color:var(--dark);line-height:1.45}
+/* CAPTIONS */
+.cap-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.125rem;margin-bottom:9px}
+.cap-card.hide{display:none}
+.cap-type{font-size:10px;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px}
+.cap-txt{font-size:13px;color:var(--dark);line-height:1.75;margin-bottom:8px}
+.copy-btn{background:transparent;border:1px solid var(--border-strong);border-radius:2px;padding:4px 10px;font-size:11px;color:var(--mid);cursor:pointer;transition:all .15s}
+.copy-btn:hover{background:var(--gold-faint)}
+.copy-btn.done{color:#2a7a4a;border-color:#2a7a4a}
+/* DM CARDS */
+.dm-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.125rem;margin-bottom:9px}
+.dm-t{font-size:14px;font-weight:500;color:var(--dark);margin-bottom:3px}
+.dm-tag{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;background:var(--gold-faint);color:var(--gold);border:1px solid var(--border);padding:2px 8px;border-radius:2px;display:inline-block;margin-bottom:7px}
+.dm-b{font-size:12px;color:var(--mid);line-height:1.55;margin-bottom:6px}
+.dm-ex{background:var(--dark-2);border-radius:3px;padding:8px 10px;font-size:11px;color:var(--gold-light);line-height:1.6;font-style:italic}
+/* MONTHLY */
+.month-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.month-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.125rem}
+.month-wk{font-size:10px;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.month-th{font-size:14px;font-weight:500;color:var(--dark);margin-bottom:7px}
+.month-li{list-style:none}
+.month-li li{font-size:12px;color:var(--mid);padding:3px 0;border-bottom:1px solid var(--border);line-height:1.45}
+.month-li li:last-child{border-bottom:none}
+/* TOOLS */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:10px}
+.tool-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.125rem}
+.tool-nm{font-size:14px;font-weight:500;color:var(--dark);margin-bottom:3px}
+.tool-use{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;background:var(--gold-faint);color:var(--gold);border:1px solid var(--border);padding:2px 7px;border-radius:2px;display:inline-block;margin-bottom:7px}
+.tool-b{font-size:12px;color:var(--mid);line-height:1.55}
+/* BTS PERSON */
+.person-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:12px;margin-bottom:1.5rem}
+.person-card{background:var(--white);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.person-hdr{background:var(--dark-2);padding:.875rem 1.125rem;display:flex;align-items:center;gap:.75rem}
+.person-av{width:38px;height:38px;border-radius:50%;background:var(--dark-3);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold-light);flex-shrink:0}
+.person-nm{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:500;color:var(--gold-light)}
+.person-rl{font-size:10px;color:var(--mid);letter-spacing:.05em;margin-top:1px}
+.person-body{padding:.875rem 1.125rem}
+.pidea{padding:6px 0;border-bottom:1px solid var(--border)}
+.pidea:last-child{border-bottom:none}
+.pidea-t{font-size:12px;font-weight:500;color:var(--dark);margin-bottom:2px}
+.pidea-h{font-size:11px;color:var(--mid);line-height:1.5}
+/* MOMENT CARDS */
+.moment-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;margin-bottom:1.5rem}
+.moment-card{background:var(--gold-faint);border:1px solid var(--border-strong);border-radius:4px;padding:1rem}
+.moment-lbl{font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.moment-t{font-size:13px;font-weight:500;color:var(--dark);margin-bottom:4px}
+.moment-b{font-size:11px;color:var(--mid);line-height:1.55}
+.moment-cta{font-size:11px;color:var(--dark);margin-top:6px;padding-top:6px;border-top:1px solid var(--border-strong)}
+.moment-cta strong{color:var(--gold);font-weight:500}
+/* SCRIPT CARDS */
+.script-card{background:var(--dark-2);border-radius:4px;padding:1.25rem;margin-bottom:10px}
+.script-lbl{font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.script-t{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:500;color:var(--gold-light);margin-bottom:6px}
+.script-lines{font-size:12px;color:#B8A898;line-height:1.75;font-style:italic}
+.script-note{font-size:11px;color:var(--mid);margin-top:8px;padding-top:8px;border-top:1px solid rgba(201,169,110,0.15)}
+/* SERIES */
+.series-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-bottom:1.5rem}
+.series-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.125rem}
+.series-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.625rem}
+.series-nm{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:500;color:var(--dark)}
+.series-freq{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);background:var(--gold-faint);border:1px solid var(--border);padding:2px 7px;border-radius:2px;white-space:nowrap}
+.series-d{font-size:12px;color:var(--mid);line-height:1.55;margin-bottom:.75rem}
+.series-eps{border-top:1px solid var(--border);padding-top:.625rem}
+.series-ep{font-size:11px;color:var(--dark);padding:3px 0;border-bottom:1px solid var(--border);line-height:1.45}
+.series-ep:last-child{border-bottom:none}
+.series-ep span{color:var(--gold);font-weight:500;margin-right:4px}
+/* NOTE */
+.note{background:var(--gold-faint);border:1px solid var(--border-strong);border-radius:4px;padding:.875rem 1rem;margin-top:1.25rem;font-size:12px;color:var(--mid);line-height:1.65}
+.note strong{color:var(--dark);font-weight:500}
+.footer{text-align:center;padding:1.75rem 0 1rem;border-top:1px solid var(--border);margin-top:2.5rem;font-size:11px;color:var(--mid);letter-spacing:.05em}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <p class="header-eyebrow">Instagram Stories Strategy · 2026 · Complete Guide</p>
+  <h1>Eleven Tribes<br><em>Zimbali Lodge</em></h1>
+  <p>Stories strategy, idea bank, interactive plays, BTS people guide, caption library, DM strategy, weekly rhythm and tools — everything in one place</p>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('signals',this)">2026 signals</button>
+  <button class="tab-btn" onclick="showTab('ideas',this)">Story ideas</button>
+  <button class="tab-btn" onclick="showTab('polls',this)">This or That</button>
+  <button class="tab-btn" onclick="showTab('qa',this)">Q&amp;A plays</button>
+  <button class="tab-btn" onclick="showTab('sliders',this)">Sliders</button>
+  <button class="tab-btn" onclick="showTab('quizzes',this)">Quizzes</button>
+  <button class="tab-btn" onclick="showTab('countdowns',this)">Countdowns</button>
+  <button class="tab-btn" onclick="showTab('addyours',this)">Add Yours</button>
+  <button class="tab-btn" onclick="showTab('bts-people',this)">Chef &amp; Mbali</button>
+  <button class="tab-btn" onclick="showTab('bts-team',this)">Team &amp; BTS</button>
+  <button class="tab-btn" onclick="showTab('series',this)">Story series</button>
+  <button class="tab-btn" onclick="showTab('rhythm',this)">Weekly rhythm</button>
+  <button class="tab-btn" onclick="showTab('captions',this)">Captions</button>
+  <button class="tab-btn" onclick="showTab('dm',this)">DM strategy</button>
+  <button class="tab-btn" onclick="showTab('monthly',this)">Monthly arc</button>
+  <button class="tab-btn" onclick="showTab('tools',this)">Tools &amp; stack</button>
+</div>
+
+<!-- ===== 2026 SIGNALS ===== -->
+<div id="signals" class="section active">
+  <div class="sec-intro">
+    <h2>What's actually working in 2026</h2>
+    <p>Data-backed signals shaping every decision in this tool. Review monthly as a team. Let these numbers guide format choices when you're unsure what to post.</p>
+  </div>
+  <div class="stat-grid" id="stat-grid"></div>
+  <div class="sub-h">Seven rules shaping Eleven Tribes stories</div>
+  <div class="rule-grid" id="rule-grid"></div>
+  <div class="note"><strong>For Eleven Tribes specifically:</strong> Your audience — women 25–40 in KZN/Gauteng — saves content that makes them feel like insiders. A table secret, a dish with a story, what the chef ate before service. Make them feel like they know something other people don't. Combine that with the resort setting and the cultural narrative of 11 nations and you have a content engine no other SA restaurant is running.</div>
+</div>
+
+<!-- ===== STORY IDEAS ===== -->
+<div id="ideas" class="section">
+  <div class="sec-intro">
+    <h2>Story ideas bank</h2>
+    <p>50+ ideas across seven content pillars. Each includes format, hook, and CTA. Most can run 2–3 times a year with different dishes or team members. Filter by pillar.</p>
+  </div>
+  <div class="filters" id="idea-filter"></div>
+  <div class="idea-grid" id="idea-grid"></div>
+</div>
+
+<!-- ===== THIS OR THAT ===== -->
+<div id="polls" class="section">
+  <div class="sec-intro">
+    <h2>This or That — poll plays</h2>
+    <p>The highest-shareability story format. Two options, one winner. Post a moody visual, overlay the poll sticker, follow up with the result the next day. Enough ideas for 3 months of weekly polls.</p>
+  </div>
+  <div id="polls-content"></div>
+</div>
+
+<!-- ===== Q&A ===== -->
+<div id="qa" class="section">
+  <div class="sec-intro">
+    <h2>Q&amp;A sessions — DM drivers</h2>
+    <p>Put up a question sticker. Collect for 24 hours. Answer the best ones in a follow-up series. Builds the habit of checking back in. Run at least one per week.</p>
+  </div>
+  <div id="qa-content"></div>
+</div>
+
+<!-- ===== SLIDERS ===== -->
+<div id="sliders" class="section">
+  <div class="sec-intro">
+    <h2>Emoji slider plays</h2>
+    <p>Most visually satisfying sticker. Gets interaction without thinking. Works best over a stunning food or atmosphere image. Always follow up with the result.</p>
+  </div>
+  <div id="sliders-content"></div>
+</div>
+
+<!-- ===== QUIZZES ===== -->
+<div id="quizzes" class="section">
+  <div class="sec-intro">
+    <h2>Quiz stickers — education as entertainment</h2>
+    <p>Eleven Tribes has a content angle no other restaurant has: 11 nations, 11 food cultures, centuries of history. Always reveal the answer with a follow-up slide that adds depth.</p>
+  </div>
+  <div id="quizzes-content"></div>
+</div>
+
+<!-- ===== COUNTDOWNS ===== -->
+<div id="countdowns" class="section">
+  <div class="sec-intro">
+    <h2>Countdown stickers — events and launches</h2>
+    <p>When followers tap "remind me," Instagram sends them a push notification. Free marketing inside the app. Never waste a launch by just posting it.</p>
+  </div>
+  <div id="countdowns-content"></div>
+</div>
+
+<!-- ===== ADD YOURS ===== -->
+<div id="addyours" class="section">
+  <div class="sec-intro">
+    <h2>Add Yours chains — organic reach engine</h2>
+    <p>When followers participate, it shows on their story and reaches all their followers — with your brand name on it. Your most powerful organic reach tool.</p>
+  </div>
+  <div id="addyours-content"></div>
+</div>
+
+<!-- ===== CHEF & MBALI ===== -->
+<div id="bts-people" class="section">
+  <div class="sec-intro">
+    <h2>Chef &amp; Mbali — story content guide</h2>
+    <p>Faces build trust faster than any dish photo. The people behind Eleven Tribes are your biggest differentiator. Here's a structured approach for getting the Chef and Mbali consistently into stories — in a way that feels real, not staged.</p>
+  </div>
+  <div class="sub-h">Who they are on camera</div>
+  <div class="person-grid" id="person-grid"></div>
+  <div class="sub-h">Story ideas — Chef on camera</div>
+  <div class="moment-grid" id="chef-moments"></div>
+  <div class="sub-h">Story ideas — Mbali on camera</div>
+  <div class="moment-grid" id="mbali-moments"></div>
+  <div class="sub-h">Chef x Mbali — together</div>
+  <div id="joint-scripts"></div>
+</div>
+
+<!-- ===== TEAM BTS ===== -->
+<div id="bts-team" class="section">
+  <div class="sec-intro">
+    <h2>Team &amp; behind the scenes</h2>
+    <p>The full team at Eleven Tribes is a content engine. From the prep chef who arrives at 4am to the floor staff who know every regular's name — these are stories your audience has never seen.</p>
+  </div>
+  <div class="sub-h">Team story formats</div>
+  <div class="moment-grid" id="team-moments"></div>
+  <div class="sub-h">Kitchen BTS — the moments before you arrive</div>
+  <div class="moment-grid" id="kitchen-moments"></div>
+  <div class="sub-h">Floor team and front of house</div>
+  <div class="moment-grid" id="floor-moments"></div>
+  <div class="note"><strong>The golden rule for BTS content:</strong> Never ask anyone to perform. Give them a task — plate this dish, taste this sauce, check this delivery — and film what naturally happens. Tell the team: "Pretend I'm not here." The moment you're waiting for always comes.</div>
+</div>
+
+<!-- ===== STORY SERIES ===== -->
+<div id="series" class="section">
+  <div class="sec-intro">
+    <h2>Story series — 3-month recurring arcs</h2>
+    <p>Single stories get seen. Series get followed. These are recurring formats your audience expects on specific days. Each runs for 8–12 weeks before a break.</p>
+  </div>
+  <div class="series-grid" id="series-grid"></div>
+  <div class="note"><strong>How to run series without burning out:</strong> Batch film every 4 weeks. Set aside 90 minutes and shoot enough content for the month. One series running every week for 3 months is worth more than 10 series that run twice and disappear.</div>
+</div>
+
+<!-- ===== WEEKLY RHYTHM ===== -->
+<div id="rhythm" class="section">
+  <div class="sec-intro">
+    <h2>Weekly story rhythm</h2>
+    <p>Your editorial logic — not a strict schedule, but a weekly framework. Each day has an energy and a purpose. Follow it consistently and your audience starts anticipating certain content. Post 3–7 stories per day.</p>
+  </div>
+  <div id="rhythm-grid"></div>
+</div>
+
+<!-- ===== CAPTIONS ===== -->
+<div id="captions" class="section">
+  <div class="sec-intro">
+    <h2>Caption library</h2>
+    <p>30+ captions in Eleven Tribes' voice — real, story-driven, never generic restaurant-speak. Every caption has a built-in CTA. Copy exactly as written or personalise with a dish name or occasion.</p>
+  </div>
+  <div class="filters" id="cap-filter"></div>
+  <div id="cap-list"></div>
+</div>
+
+<!-- ===== DM STRATEGY ===== -->
+<div id="dm" class="section">
+  <div class="sec-intro">
+    <h2>DM strategy — stories into bookings</h2>
+    <p>DM open rates hit 88–90% vs 25% for email. IG weights DM sends 3–5× heavier than likes. This is your highest-converting channel and most restaurants barely use it.</p>
+  </div>
+  <div id="dm-list"></div>
+</div>
+
+<!-- ===== MONTHLY ARC ===== -->
+<div id="monthly" class="section">
+  <div class="sec-intro">
+    <h2>Monthly story arc</h2>
+    <p>A narrative arc through the month — not random daily posts. Each week has a theme that builds on the last. Your audience knows Eleven Tribes better at month end than they did on day one.</p>
+  </div>
+  <div class="month-grid" id="monthly-grid"></div>
+  <div class="note"><strong>The arc logic:</strong> Week 1 introduces something new. Week 2 shows the people behind it. Week 3 educates and deepens the relationship. Week 4 celebrates the community and invites them back. Each week builds on the last.</div>
+</div>
+
+<!-- ===== TOOLS ===== -->
+<div id="tools" class="section">
+  <div class="sec-intro">
+    <h2>Tools &amp; stack for 2026</h2>
+    <p>The tools that actually move the needle for a restaurant running stories at scale. Start with DM automation and scheduling — then add from there.</p>
+  </div>
+  <div class="tool-grid" id="tool-grid"></div>
+  <div class="note"><strong>Priority order for Eleven Tribes:</strong> (1) Set up ManyChat or CreatorFlow first — biggest growth lever. (2) Later or Buffer for scheduling. (3) CapCut for video creation. (4) Launch a Broadcast Channel at 2,000 followers. (5) Metricool for analytics as you scale.</div>
+</div>
+
+<div class="footer">Eleven Tribes at Zimbali Lodge · Instagram Stories Strategy · 2026 · Complete Guide</div>
+</div>
+
+<script>
+// ---- DATA ----
+const STATS=[
+  {n:'3–5×',l:'DM sends weighted heavier than likes in IG algo'},
+  {n:'88%',l:'DM open rate — vs 25% for email'},
+  {n:'+38%',l:'Engagement lift from interactive vs passive stories'},
+  {n:'1 in 5',l:'Stories gets a DM reply — design every slide for it'},
+  {n:'57%',l:'Of diners have booked via social media'},
+  {n:'40%',l:'Visit a restaurant after seeing food content online'},
+  {n:'90%',l:'Of diners research restaurants online before visiting'},
+  {n:'3×',l:'Saves weighted higher than likes — design for the save'},
+];
+const RULES=[
+  {n:'01',t:'11 nations = 11 stories',b:'Each dish carries cultural weight. That\'s not a menu — it\'s a content strategy. Every story should connect one dish to one culture, one tradition, one feeling. No other SA restaurant has this story. Use it constantly.'},
+  {n:'02',t:'DMs are the new reservation line',b:'IG weights DM sends 3–5× above a like. Design every story to earn a reply. Ask something specific. Post something that makes her type "wait, what is that?" Then automate the reply with a booking link.'},
+  {n:'03',t:'Series, not single slides',b:'3–5 slide arcs with a cliffhanger. Format: hook → tension → reveal → CTA. "We spent 3 days sourcing this one ingredient…" Pause. Then reveal. Completion rates improve dramatically — that\'s when the algo notices.'},
+  {n:'04',t:'Zimbali is the backdrop — use it',b:'No other KZN restaurant has a resort canopy, Bali-like ambiance, and ocean light. Lead with the setting, not just the food. "Dining above the trees" is a feeling that makes women book tables.'},
+  {n:'05',t:'Authentic beats polished every time',b:'Chef\'s hands, imperfect plating moments, a spice being ground, a table being set at sunset. Slightly raw, genuine content outperforms over-styled photography in 2026. Real over perfect — always.'},
+  {n:'06',t:'Sound is not optional',b:'Stories watched with sound on drive the strongest engagement. Use ambient kitchen noise, a sizzle, cultural drumbeat, or a chef narrating in their own voice. Sound creates mood before the eyes do.'},
+  {n:'07',t:'Design for the save',b:'Saves signal long-term value to IG — weighted 3× above likes. Build stories that function as resources: "the best table at Zimbali," "what to order first visit," "the dish you didn\'t know existed." She saves. IG notices.'},
+];
+const IDEAS=[
+  {p:'culture',t:'One dish, one nation — a 3-slide lesson',h:'Pick one dish. Slide 1: where it comes from. Slide 2: being made. Slide 3: on the table. The culture, told in three slides.',f:'3-slide arc · ambient music',c:'CTA: "Which nation are you most curious about? Drop it below."'},
+  {p:'culture',t:'The ingredient that changed everything',h:'Feature one hero ingredient — morogo, chakalaka, samp. Show where it grows. Show it arriving. Show it plated. Tell the story without over-explaining.',f:'4-slide arc · voiceover',c:'CTA: "DM us TRIBE and we\'ll send you this week\'s full cultural menu."'},
+  {p:'culture',t:'Did you know? — cultural food fact',h:'"Most people don\'t know that [dish] was originally made to celebrate [tradition]…" One fact. One image. One reply prompt.',f:'Single slide · quiz sticker',c:'CTA: Quiz sticker — "Which nation is this from?"'},
+  {p:'culture',t:'The 11 Nations countdown series',h:'Run over 11 days. Each day = one nation, one dish, one story. Day 1: Zulu. Day 2: Xhosa. Build anticipation between each.',f:'11-day series · countdown sticker',c:'CTA: "Follow so you don\'t miss a single one."'},
+  {p:'culture',t:'Same ingredient, three interpretations',h:'Show how maize appears differently across Zulu, Xhosa, and Sotho cooking. Three interpretations, one hero product.',f:'3-slide comparison · trending audio',c:'CTA: "Which version would you try first? Reply and tell us."'},
+  {p:'culture',t:'Chef explains a dish in 30 seconds',h:'Chef on camera. No script. "This dish is from the [nation] people. Here\'s why we serve it this way…" Raw, honest, 30 seconds.',f:'Video · talking head · kitchen sound',c:'CTA: "Tag someone who needs to experience this table."'},
+  {p:'bts',t:'The 5am kitchen — before the world wakes up',h:'No talking. Just sound. Pan of the empty kitchen. Mise en place being laid. One prep moment. Posted at 7am.',f:'Short video · ambient sound only',c:'CTA: Poll — "Early bird or evening diner?"'},
+  {p:'bts',t:'Supplier day — where the ingredients begin',h:'The delivery arrives. Show the produce. A crate of something unusual. Chef holds it up. "This came from [place] this morning."',f:'2-slide arc · voiceover or text',c:'CTA: "DM us MENU for tonight\'s full specials."'},
+  {p:'bts',t:'30 seconds from raw to plated',h:'Start with the raw ingredient. End with the plated dish. No words. Just the transformation. Trending audio.',f:'Reel-style video · trending audio',c:'CTA: Emoji slider — "How much do you want this right now?"'},
+  {p:'bts',t:'Setting the table at golden hour',h:'The tables being laid at sunset. Zimbali\'s light doing the work. Slow, deliberate, beautiful. She saves this one.',f:'Video · ambient sound · golden hour',c:'CTA: "This table needs you in it this weekend. Link in bio."'},
+  {p:'bts',t:'The dish we almost didn\'t put on the menu',h:'"We tested this one 12 times before it was right." Chef explains the development story. Vulnerability builds trust.',f:'3-slide arc · chef voiceover',c:'CTA: "Come try the one that made the cut. DM us to book."'},
+  {p:'food',t:'The dish that took 3 days to make',h:'"You\'ll eat this in 8 minutes. We made it in 72 hours." The slow process story. Fermented, braised, cured.',f:'4-slide arc · text overlays',c:'CTA: "Reserve your seat before this sells out. Link in bio."'},
+  {p:'food',t:'Rate this plate — before and after',h:'Slide 1: raw components. Slide 2: final plated dish. "Before vs after — which surprises you more?"',f:'2-slide · emoji slider sticker',c:'CTA: "Tell us what you\'d change. We actually read these."'},
+  {p:'food',t:'"Order this, not that" — insider guide',h:'"First time at Eleven Tribes? Here\'s the insider order." Two or three dishes. Why each one. Like a friend giving you the tip. Saveable.',f:'3-slide series · text-forward',c:'CTA: "Save this for your visit. Then tag us in your order."'},
+  {p:'food',t:'Seasonal special reveal',h:'"It\'s only here for [month]. Once it\'s gone…" One beautiful shot. What makes it seasonal. The scarcity is honest.',f:'Single slide · countdown sticker',c:'CTA: "DM us SEASON to grab the table before it\'s gone."'},
+  {p:'food',t:'Chef\'s honest review of their own dish',h:'"I\'ll be honest — this one took three attempts to get right. And even now I\'d change one thing." Real. Self-aware.',f:'Talking head · 30 seconds · no script',c:'CTA: "Come tell us if you agree with the chef\'s verdict."'},
+  {p:'place',t:'Zimbali from a table — what you\'ll actually see',h:'Phone tilted toward the view. Canopy, coast, resort. "This is what dinner looks like here." No filter needed.',f:'Video pan · ambient sound · no text',c:'CTA: Poll — "Forest view or ocean light — which table?"'},
+  {p:'place',t:'The golden window — 5pm to 7pm',h:'"There\'s a window. 5 to 7pm. The light turns everything gold. This is what your table looks like in it."',f:'Video · golden hour · music',c:'CTA: "Sunday lunch or Friday evening — pick your window."'},
+  {p:'place',t:'The table nobody knows to ask for',h:'"There\'s one table most people don\'t know exists. This is it." Insider access. She forwards this to three friends.',f:'Single slide · DM trigger',c:'CTA: "DM us TABLE and we\'ll tell you how to get it."'},
+  {p:'place',t:'Arriving at Eleven Tribes — the walkthrough',h:'From the Zimbali gate to the restaurant door. A full arrival sequence. She should feel like she\'s already there.',f:'Video walkthrough · ambient sound',c:'CTA: "Book the experience. Link in bio."'},
+  {p:'people',t:'30 seconds with the chef',h:'"I\'ll tell you one thing about this menu that\'s not written anywhere." Real face. Real voice. Unscripted.',f:'Talking head · 30 seconds · no script',c:'CTA: "Ask [Chef name] anything — Q&A open now."'},
+  {p:'people',t:'The person behind the dish',h:'"This dish was inspired by [team member\'s] grandmother\'s recipe." Give credit. Tell the real story.',f:'3-slide arc · portrait + dish',c:'CTA: "Drop a reply if you want more stories like this."'},
+  {p:'people',t:'A day off — what the chef actually eats',h:'"When Chef [name] has a day off, they eat…" Never what you expect. Humanises them completely.',f:'Casual video or single image',c:'CTA: "Reply — what\'s your ultimate day-off meal?"'},
+  {p:'engage',t:'DM keyword drop — TRIBE',h:'"DM us the word TRIBE and we\'ll send you this month\'s chef\'s special menu before anyone else."',f:'Single slide · text-forward',c:'Automated DM delivers the reward. No manual work needed.'},
+  {p:'engage',t:'Caption this — community creativity',h:'Drop a stunning image with no caption. Just: "Caption this." Collect replies. Post the winner tomorrow.',f:'Single image · no text',c:'CTA: "Best caption wins sundowners on us."'},
+  {p:'engage',t:'Guess the dish — quiz reveal',h:'"Close-up only. Which nation is this from? Guess before we reveal tomorrow." Four options on a quiz sticker.',f:'Quiz sticker · close-up shot',c:'Reveal in next story. Follow up with the full cultural story.'},
+  {p:'engage',t:'Your Eleven Tribes moment — Add Yours',h:'"Add your favourite Eleven Tribes moment." UGC chain. When they add, their followers see your brand.',f:'Add Yours sticker',c:'Repost the best ones with permission.'},
+  {p:'trend',t:'POV: you\'re a guest tonight',h:'"POV: your Friday night starts here." First-person walkthrough. Arrival, seating, first course, the view, dessert.',f:'POV video series · trending audio',c:'CTA: "Make it your actual Friday. Link in bio."'},
+  {p:'trend',t:'"Things I wish I knew before my first visit"',h:'"Okay so if you\'re going for the first time — here\'s what the website doesn\'t tell you." Saveable. Shareable.',f:'Text-forward slides · casual tone · 4 slides',c:'CTA: "Save this. Tag a friend who needs to know."'},
+  {p:'trend',t:'Soft life dining — aesthetic series',h:'No talking. Just the experience. Table linens, amuse-bouche arriving, wine poured, view at dusk. Slow and luxurious.',f:'Video series · lo-fi music · slow pace',c:'CTA: "This is your soft life. Book the table. Link in bio."'},
+];
+const IDEA_PILLARS=[
+  {k:'all',l:'All'},
+  {k:'culture',l:'Culture & nations'},
+  {k:'bts',l:'Behind the scenes'},
+  {k:'food',l:'Food & dish'},
+  {k:'place',l:'The place'},
+  {k:'people',l:'People'},
+  {k:'engage',l:'Engagement'},
+  {k:'trend',l:'Trending formats'},
+];
+const PILLAR_LABELS={culture:'culture & nations',bts:'behind the scenes',food:'food & dish',place:'the place',people:'people',engage:'engagement',trend:'trending format'};
+
+const POLLS_DATA=[
+  {title:'Culture wars — the fun kind',tag:'Weekly',desc:'Connects directly to the 11 nations concept. High shareability. Drives DM debates.',groups:[
+    {lbl:'Nation battles',items:['"Zulu braai or Xhosa umngqusho — Sunday afternoon. Pick one."','"Cape Malay curry vs Ndebele stew. You can only have one."','"Pap and chakalaka or bunny chow — be honest."','"Morogo or spinach — same thing or completely different?"','"Samp and beans or uphuthu — which is the original comfort food?"','"Biltong or dried wors — don\'t overthink it."']},
+    {lbl:'Cultural cooking styles',items:['"Open fire or cast iron — how do you want your meat cooked?"','"Slow-cooked overnight or quick and hot — which philosophy wins?"','"Spices you can name or spices that are a mystery — more trust?"','"Traditional clay pot or modern cast iron — same result?"','"Eat with hands or with cutlery — which feels more honest?"']},
+    {lbl:'SA food identity',items:['"Would you rather eat street food in Durban or dine at a lodge?"','"A restaurant that tells a cultural story vs one that just feeds you."','"Wild game or coastal seafood — KZN at its best, pick one."','"A dish with one ingredient done perfectly or eleven flavours in balance?"']},
+  ]},
+  {title:'Dining personality',tag:'Weekly',desc:'Speaks to how she dines, not just what she eats. Gets personal, creates real conversation.',groups:[
+    {lbl:'How you eat',items:['"Share everything or keep your own plate?"','"Starter and main or skip straight to dessert?"','"Order what you know or always try something new?"','"Menu with the story or just the dish names?"','"Ask the waiter what they recommend or trust yourself?"','"Eat slowly and savour or clear the plate quickly?"']},
+    {lbl:'The occasion',items:['"Date night or girls\' night — which brings out your best self?"','"Dinner to celebrate or dinner just because you deserve it?"','"A meal you planned for weeks or a spontaneous booking tonight?"','"Dress up properly or come as you are — what feels more like you?"','"Solo at the bar with a book or a table full of your people?"']},
+    {lbl:'Food philosophy',items:['"Eat with your eyes first or trust the smell?"','"Would you try a dish you can\'t pronounce?"','"Sauce on the side or already on the plate?"','"Spicy: yes please or absolutely not?"','"Dessert: non-negotiable or you\'d rather have another glass?"']},
+  ]},
+  {title:'The Zimbali experience',tag:'Weekly',desc:'Mirrors your audience\'s social calendar. Feels personal. Drives DMs about actual bookings.',groups:[
+    {lbl:'Choosing your table',items:['"Forest canopy view or open resort view — which table tonight?"','"Window seat with the light or tucked-in corner with the vibe?"','"Arrive at sunset or wait for after dark when the lights come on?"','"Outdoor table under the sky or inside the full dining room experience?"']},
+    {lbl:'The kind of night',items:['"Long lazy Sunday lunch or Friday evening service?"','"Intimate table for two or a full celebration table?"','"Start with sundowners and move to dinner or arrive hungry?"','"A quiet anniversary or a loud birthday — which one is Eleven Tribes for?"','"End the night early and satisfied or stay until the kitchen closes?"']},
+    {lbl:'The Zimbali feeling',items:['"The view or the food — which would bring you back?"','"A restaurant that feels like Bali or one that feels like home — which do you need more right now?"','"Stay at Zimbali for the weekend or just come for the dinner?"']},
+  ]},
+  {title:'Random and playful',tag:'Weekly — light days',desc:'Breaks the pattern of food content. Highest shareability. Post on lighter days or Sundays.',groups:[
+    {lbl:'Life choices',items:['"Meeting someone new: coffee or wine?"','"Cancel dinner plans or cancel your nails — which is worse?"','"Dinner at 6pm or 8pm — what does that say about you?"','"Foodie or wine person — be honest."','"The restaurant finds out it\'s your birthday: love it or dread it?"','"Pay the bill or split — what\'s your default with new people?"']},
+    {lbl:'Chef debates',items:['"A chef who explains every dish or one who just lets you discover it?"','"Ask the chef to come out or prefer the mystery?"','"A restaurant that changes its menu every season or keeps the classics?"']},
+  ]},
+];
+
+const QA_DATA=[
+  {title:'Chef sessions',tag:'Monthly series',desc:'Film the answers as a Reel — one Q&A session becomes two pieces of content.',groups:[
+    {lbl:'Open access',items:['"Ask our chef anything about the menu — honest answers only."','"What would you never order at another restaurant? Ask our chef."','"The dish you always make at home — ask."','"Ask the chef what they ate before service tonight."','"If you could add one dish to this menu right now — ask the chef."']},
+    {lbl:'Behind the menu',items:['"Ask us how the 11 nations concept actually works on a plate."','"Which dish on this menu took the longest to perfect? Ask."','"Is there a dish we retired that people still ask for? Send your questions."','"Ask the chef which nation\'s cuisine surprised them the most to work with."','"What\'s the most misunderstood dish on the menu? Ask."']},
+    {lbl:'Personal and human',items:['"Ask the chef what they cook when they want to impress someone."','"Favourite meal their mother made — ask anything."','"Ask the chef: if you weren\'t cooking, what would you be doing?"','"The hardest lesson they learned in a kitchen — ask."']},
+  ]},
+  {title:'Cultural curiosity sessions',tag:'Bi-weekly',desc:'Unique to Eleven Tribes. No other restaurant can run this format with authority.',groups:[
+    {lbl:'Nation deep dives',items:['"Which of the 11 nations are you most curious about? We\'ll answer everything."','"Ask us anything about the food cultures represented on our menu."','"Send us a dish from your own heritage — we\'ll find its cousin on our menu."','"Ask us which nations share ingredients and why that matters."']},
+    {lbl:'Ingredient stories',items:['"Ask about any ingredient on our menu — where it comes from, why we chose it."','"Which ingredient on our menu has the most interesting history? Ask."','"Ask us about the sourcing — which ingredients are hardest to find?"','"The ingredient that almost didn\'t make the menu. Ask about it."']},
+    {lbl:'Your SA food knowledge',items:['"Send us your SA food knowledge — we\'ll confirm, correct, or expand it."','"What food fact about South Africa do you think most people get wrong?"','"Tell us a dish from your childhood — we\'ll tell you its cultural roots."']},
+  ]},
+  {title:'Reservation insider access',tag:'Weekly',desc:'Drives actual bookings through the Q&A itself. People who ask about tables want tables.',groups:[
+    {lbl:'The inside line',items:['"Ask us how to get the best table at Eleven Tribes."','"Booking tips, best nights, what to request — send your questions."','"We\'ll tell you things the website doesn\'t say."','"Ask us what to request when you book — we\'ll be honest."']},
+    {lbl:'Special occasions',items:['"Planning something special? Ask us how to make it unforgettable."','"Ask about private dining, special menus, or surprise setups."','"What can we do for a birthday that\'s actually different? Ask us."','"Ask us about the chef\'s table — how it works, what to expect."']},
+    {lbl:'First-timer advice',items:['"First time at Eleven Tribes? Ask us anything before you come."','"Ask what to order if it\'s your first visit and you want the full experience."','"Dress code, parking, timing — ask us anything practical."','"Ask us: is it worth the drive from Joburg? We\'ll be honest."']},
+  ]},
+  {title:'Community storytelling',tag:'Monthly',desc:'Collects content and social proof simultaneously. Use answers in future stories with permission.',groups:[
+    {lbl:'Their stories',items:['"What\'s the best thing that\'s happened to you over dinner?"','"Describe your perfect Eleven Tribes evening in one sentence."','"Tell us about a meal that changed how you think about food."','"What did you eat here that you still think about?"']},
+    {lbl:'Food memories',items:['"What\'s the most cultural meal you\'ve ever eaten? Tell us."','"The dish that connects you to your heritage — what is it?"','"Tell us a food memory from your childhood that still lives in your body."','"Has a meal ever made you emotional? Tell us why."']},
+  ]},
+];
+
+const SLIDERS_DATA=[
+  {title:'Rate the plate',tag:'Weekly',desc:'Drop over a dish close-up. Works every single week with a different dish.',groups:[
+    {lbl:'The dish',items:['"Rate this plate" over any new or hero dish','"How much do you want this in your life right now?"','"Slide to tell us how hard you\'re craving this"','"Chef\'s confidence on this one — match it"','"Would you order this? Slide to answer"','"Rate this before you know what it is"']},
+    {lbl:'The process',items:['"Rate the knife work" over a prep close-up','"How satisfying is this plating moment to you?"','"Rate the colour on this sear" over a pan shot','"How much does this mise en place make you feel calm?"','"The moment before it goes out — rate the anticipation"']},
+    {lbl:'Guess the price',items:['"Slide to guess what this costs on our menu"','"Higher or lower than you think? Slide first, reveal tomorrow"','"What would you pay for this experience? Be honest"','"Rate how worth it this looks — before you know the price"']},
+  ]},
+  {title:'Zimbali vibe check',tag:'2–3 times a week',desc:'Use these over atmosphere shots — the resort, the view, the light, the table setting.',groups:[
+    {lbl:'The setting',items:['"Rate the sunset view — live from our window right now"','"How much do you need a dinner like this tonight?"','"Is this the table you need this weekend? Slide honestly"','"Rate how much this view deserves a glass of wine"','"The light through the trees at 6pm. Rate it."']},
+    {lbl:'The emotional index',items:['"Your excitement level for this weekend, measured in this view"','"How much do you need to escape somewhere that looks like this?"','"Rate how much you deserve a night at Zimbali right now"','"How close are you to just booking the table? Slide honestly"']},
+  ]},
+  {title:'Cultural and taste sliders',tag:'Weekly',desc:'Education wrapped in interaction. Pairs with the 11 nations narrative.',groups:[
+    {lbl:'Curiosity plays',items:['"How familiar are you with this nation\'s food culture? Slide honestly"','"Rate your SA food knowledge before we test it tomorrow"','"How adventurous are you when you see a dish you\'ve never heard of?"','"Rate how much you care about the story behind what you eat"']},
+    {lbl:'Spice and heat',items:['"Rate your actual spice tolerance — no ego"','"How much heat does this dish look like it has? Slide before we tell you"','"Are you a one-chilli or a four-chilli person tonight?"','"Rate this sauce on the scale of love to regret"']},
+  ]},
+];
+
+const QUIZ_DATA=[
+  {title:'Cultural knowledge quizzes',tag:'Weekly — Wed/Thu pair',desc:'Run on Wednesdays. Reveal and educate on Thursday. Archive to Highlights.',groups:[
+    {lbl:'Dish origins',items:['"Which nation is umngqusho traditionally from?  A) Xhosa  B) Venda  C) Sotho  D) Tsonga"','"Chakalaka originated in: A) Cape Town  B) Soweto hostels  C) Durban  D) Limpopo"','"Which nation\'s cuisine most heavily uses morogo?  A) Zulu  B) Tswana  C) Xhosa  D) Swazi"','"What is amasi? A) Fermented milk  B) Maize porridge  C) Wild spinach  D) Dried meat"','"Samp is made from: A) Wheat  B) Barley  C) Maize  D) Sorghum"']},
+    {lbl:'History and culture',items:['"How many official nations does South Africa recognise? A) 9  B) 11  C) 13  D) 7"','"The Cape Malay community brought which cuisine influence to SA? A) East African  B) Southeast Asian  C) North African  D) West Indian"','"Which SA city is most famous for bunny chow? A) Cape Town  B) Joburg  C) Durban  D) Paarl"','"What does \'braai\' literally translate to? A) Fire  B) Gather  C) Grill  D) Feast"']},
+  ]},
+  {title:'Eleven Tribes menu quizzes',tag:'Monthly',desc:'Makes followers feel like insiders once they know the answers. Great for loyalty.',groups:[
+    {lbl:'The menu',items:['"Our slowest-cooked dish takes how long? A) 3h  B) 12h  C) 24h  D) 3 days"','"How many nations are represented in tonight\'s tasting menu? A) 5  B) 7  C) 9  D) All 11"','"Which ingredient appears in the most dishes on our current menu?"','"Which dish on our menu was inspired by a chef\'s family recipe?"']},
+    {lbl:'Blind taste rounds',items:['"Close-up of an ingredient. Which nation does this belong to in our kitchen?"','"Plated dish, no caption. Which of the 11 nations is this from?"','"Colour and texture only. What cooking method produced this? A) Braised  B) Grilled  C) Fermented  D) Smoked"']},
+  ]},
+  {title:'Wine and pairing quizzes',tag:'Bi-weekly',desc:'Elevates the experience and positions Eleven Tribes as knowledgeable hosts.',groups:[
+    {lbl:'Classic pairings',items:['"Classic pairing for slow-cooked lamb? A) Shiraz  B) Chenin  C) Pinot Noir  D) Chardonnay"','"Correct pairing for blue cheese: A) Chardonnay  B) Port  C) Sauvignon Blanc  D) Champagne"','"What wine style is Pinotage most similar to? A) Pinot Noir  B) Syrah  C) Grenache  D) Merlot"']},
+    {lbl:'SA wine origin',items:['"Which Cape winelands valley is most known for Pinotage? A) Stellenbosch  B) Franschhoek  C) Robertson  D) Swartland"','"True or false: Chenin Blanc is South Africa\'s most planted grape variety."']},
+  ]},
+];
+
+const COUNTDOWN_DATA=[
+  {title:'Menu and dish launches',tag:'Every menu change',desc:'Build anticipation for days before a menu drops. The tease is the content.',groups:[
+    {lbl:'The build-up',items:['"New winter menu drops in 3 days. Tap to set your reminder."','"Something new from the Cape Malay tradition arrives this Friday."','"A dish 11 months in the making. Drops in 48 hours."','"We\'ve been testing this for 6 weeks. The wait is almost over."']},
+    {lbl:'Returns and comebacks',items:['"The dish you\'ve been asking about since last year. It\'s back in 4 days."','"By popular demand — [dish] returns to the menu on Friday."','"We said never again. We lied. It\'s back for one month only."','"It was on the menu once. You asked for it. We listened. 2 days."']},
+  ]},
+  {title:'Events and special nights',tag:'Every event',desc:'Sell out events before they even open. The countdown makes scarcity feel real.',groups:[
+    {lbl:'Dining events',items:['"Chef\'s Table: only 8 seats. Reservations open in 24 hours."','"Cultural dining evening — all 11 nations in one sitting. 5 days away."','"A winemaker dinner with [farm name]. Seats released at noon tomorrow."','"The sundowner series returns. First date drops this Friday."']},
+    {lbl:'Seasonal and recurring',items:['"Heritage Month at Eleven Tribes starts in 6 days — 30 days of stories."','"Mother\'s Day at Zimbali. Booking opens in 48 hours. Last year sold out in 3 hours."','"End of year celebrations. A limited table release drops this Monday."','"We close for 2 weeks in January. Our last Friday service is in 9 days."']},
+  ]},
+];
+
+const ADDYOURS_DATA=[
+  {title:'Eleven Tribes moments',tag:'Monthly',desc:'UGC that spreads the brand. Repost the best ones the next day.',groups:[
+    {lbl:'Guest memories',items:['"Add your Eleven Tribes moment."','"Your best view from our table — add yours."','"The dish that made you go quiet. Add it."','"Your Zimbali arrival photo — add yours."','"The last time you said \'we have to come back here\' — add yours."']},
+    {lbl:'Table moments',items:['"The people you bring to a table like this — add yours."','"Your celebration table — add yours."','"The moment just before the first bite. Add yours."','"Your favourite restaurant view in South Africa — add yours."']},
+    {lbl:'Seasonal chains',items:['"Your winter comfort dish — add yours." (July)','"Summer dining in SA looks like — add yours." (December)','"Heritage Month food memory — add yours." (September)','"Your braai setup this long weekend — add yours."']},
+  ]},
+  {title:'SA food culture chains',tag:'Bi-monthly',desc:'Wider reach — taps into food lovers beyond just Eleven Tribes followers.',groups:[
+    {lbl:'Cultural connection',items:['"The dish from your heritage that made you who you are — add yours."','"Your favourite South African food memory — add yours."','"The meal your grandmother made that no recipe can replicate — add yours."','"A food that connects you to a place in SA — add yours."']},
+    {lbl:'Dining life',items:['"Your most beautiful restaurant moment this year — add yours."','"The table you\'ll always remember — add yours."','"A meal that changed how you think about food — add yours."','"Your current SA restaurant obsession — add yours."']},
+  ]},
+];
+
+const PERSONS=[
+  {av:'C',nm:'The Chef',rl:'Head chef · Eleven Tribes',ideas:[
+    {t:'Their camera energy',h:'Unscripted and confident. No teleprompter, no prep. Ask a question and let them talk. The best content comes from the moments they forget the phone is there.'},
+    {t:'Their strongest angle',h:'The story behind a dish. Why this ingredient. Why this technique. Why this nation. They know things nobody else knows — and that knowledge is the content.'},
+    {t:'What to always capture',h:'Hands. The knife. The tasting spoon going back to the pot. The moment they adjust seasoning and say nothing. That silence is more powerful than any caption.'},
+  ]},
+  {av:'M',nm:'Mbali',rl:'Host · Front of house · Eleven Tribes',ideas:[
+    {t:'Their camera energy',h:'Warm, direct, and personal. Mbali is the face guests see first. Their stories should feel like a welcome — like she\'s talking to a friend who\'s about to arrive.'},
+    {t:'Their strongest angle',h:'The guest experience. What it feels like to arrive. What she watches guests notice first. The moment she knows a table is having the night they needed.'},
+    {t:'What to always capture',h:'Mbali at the door. Mbali explaining a dish at the table. The smile when a guest reacts to something unexpected. She\'s the human bridge between the food and the feeling.'},
+  ]},
+];
+
+const CHEF_MOMENTS=[
+  {lbl:'Talking head',t:'"One thing about this menu I want you to know"',b:'Chef on camera. 30 seconds. No script. One fact about one dish that nobody outside the kitchen knows. Posted with ambient kitchen sound underneath.',cta:'CTA: "DM us if you want to know more about this dish before your visit."'},
+  {lbl:'Process moment',t:'Chef\'s hands — no words needed',b:'15-second close-up. Just the hands. Knife work, sauce tasting, plating the final element. Trending audio underneath. No voiceover. The craft speaks for itself.',cta:'CTA: Emoji slider — "Rate the technique."'},
+  {lbl:'Teaching moment',t:'"Why we cook this dish this way"',b:'Chef explains the cultural reason behind a cooking method. 45 seconds. Genuine. Educational. This is the content that gets saved and shared by food-interested women 25–40.',cta:'CTA: "Which nation are we cooking from this week? Drop your guess."'},
+  {lbl:'Honest take',t:'"The dish I\'d change if I could"',b:'Chef admits one thing they\'d do differently on a current menu dish. Vulnerability. Self-awareness. This builds more trust than any polished behind-the-scenes video.',cta:'CTA: "Come try it and tell us if you agree."'},
+  {lbl:'The ritual',t:'What the chef eats before service',b:'The meal before the meal. What does the chef actually eat at 4pm before a Friday service? Real food. Real moment. The contrast with what guests eat later is the story.',cta:'CTA: Poll — "Would you eat what the chef eats before service?"'},
+  {lbl:'Deep dive',t:'"The 11 nations — from the chef\'s perspective"',b:'3-slide series. Chef on camera for each slide. "When I cook from the [Zulu / Xhosa / Cape Malay] tradition, the thing I\'m most careful about is…" Run once a month, one nation each time.',cta:'CTA: "Ask the chef about this nation\'s food — Q&A open now."'},
+  {lbl:'Day off',t:'Chef\'s day off — what they actually eat',b:'A casual photo or video of the chef\'s day-off meal. It\'s never what you expect. Humanises them completely. The contrast with fine dining is what makes people love them.',cta:'CTA: "Reply — what\'s your ultimate day-off meal?"'},
+  {lbl:'Reaction',t:'Chef watches a guest eat their dish',b:'With permission. Chef watching a guest\'s genuine first reaction from a distance. Their face while watching. No narration. Just the parallel moment. Deeply human content.',cta:'CTA: "Tag someone you\'d want to see react to this dish."'},
+];
+
+const MBALI_MOMENTS=[
+  {lbl:'Welcome moment',t:'Mbali at the door — Friday evening',b:'15 seconds. Mbali at the entrance at sunset. Looking at the camera. "We\'re ready for you tonight." No speech. Just the warmth and the presence. The room behind her doing the rest.',cta:'CTA: "One table left tonight. DM us."'},
+  {lbl:'Insider tip',t:'"What I tell every first-timer when they arrive"',b:'Mbali on camera. 30 seconds. What she says to guests who\'ve never been here before. The one tip she gives everyone. This is the most saveable content she can create.',cta:'CTA: "Save this before your first visit."'},
+  {lbl:'Observation',t:'"The moment I love most during service"',b:'Mbali describes — on camera — the one moment every service she watches for. The table that goes quiet when the food arrives. Real and specific.',cta:'CTA: "Tell us your Eleven Tribes moment in the replies."'},
+  {lbl:'People person',t:'Mbali introduces a regular',b:'With permission — Mbali introduces a regular guest to the camera. "This is [first name only]. They\'ve been coming since we opened. This is why." Short. Warm. Community-building content.',cta:'CTA: "Tag someone who needs to become a regular here."'},
+  {lbl:'Cultural bridge',t:'"What I tell guests about the 11 nations concept"',b:'Mbali explains the concept to camera like she would to a first-time guest. Her words, her framing, her cultural perspective. The brand story from the front-of-house lens.',cta:'CTA: "Which nation\'s story would you like to hear first? Drop it below."'},
+  {lbl:'Behind the welcome',t:'Getting ready for service — Mbali\'s pre-service routine',b:'What does Mbali do in the 30 minutes before guests arrive? The one thing she always checks. A window into what it takes to make it look effortless.',cta:'CTA: Poll — "Do you ever think about what happens before you arrive?"'},
+];
+
+const JOINT_SCRIPTS=[
+  {lbl:'Weekly series format',t:'"From the kitchen to the table" — a 3-slide weekly arc',lines:'Slide 1: Chef explains what they made and why. No Mbali yet.\nSlide 2: Mbali explains how she describes the same dish to guests. Different language, same love.\nSlide 3: The dish on the table. No words. Just the result of the conversation between the two.',note:'Run this series once a week with a different dish each time. It becomes the most anticipated content on your account.'},
+  {lbl:'Debate format — high engagement',t:'"The chef vs the host" — a friendly disagreement',lines:'Pick a topic: "Is this dish meant to be shared or kept to yourself?" Chef says one thing. Mbali says the opposite. Genuine. Playful. Neither wins. The audience votes via poll.',note:'Run once a month. The disagreement format drives comments, DMs, and shares because people want to pick a side.'},
+  {lbl:'Monthly anchor content',t:'"Nation of the month" — chef and Mbali co-present',lines:'Each month, one nation gets a full story arc. Chef talks about the dishes and techniques. Mbali talks about how guests react and what the cultural story means to her personally. 4 slides. One nation. Real people, real voices.',note:'Archive these as Highlights — they live beyond the 24-hour window and build a permanent cultural library on the profile.'},
+];
+
+const TEAM_MOMENTS=[
+  {lbl:'Weekly feature',t:'"30 seconds with the team" series',b:'One team member. One question. 30 seconds on camera. Rotate through kitchen, floor, bar, management. Run every Tuesday. Ask the same question to different people — the contrast is the content.',cta:'Rotate questions monthly: "What\'s the best thing about working here?" / "What do guests never notice but should?"'},
+  {lbl:'Story arc',t:'A day in the life — one team member, full shift',b:'Follow one person through their full shift. 4am arrival to midnight close. Short clips across the day. Stitched as a 5-story arc. Tell their name and role at the start. Let the day speak.',cta:'CTA: "Reply — what surprised you most about their day?"'},
+  {lbl:'Recognition',t:'Team member\'s dish they\'re most proud of',b:'Ask each kitchen team member: "Which dish on this menu did you contribute most to?" Show them plating it. Show their face when it goes out.',cta:'CTA: "Order this dish this weekend — and know who made it."'},
+  {lbl:'Personal story',t:'"The dish that connects me to my heritage"',b:'Ask a team member from a specific nation: "Which dish on our menu is closest to your own culture?" Their answer becomes a 2-slide story. Authentic cultural storytelling from inside the team.',cta:'CTA: "Tag someone from the same culture who would understand this."'},
+  {lbl:'Skill showcase',t:'One skill, 15 seconds',b:'Each team member has one thing they do better than anyone. A specific knife cut. A particular sauce technique. 15 seconds, close-up, trending audio. No explanation needed.',cta:'CTA: Emoji slider — "Rate the skill."'},
+  {lbl:'After service',t:'What the team eats when the guests leave',b:'After service, the team eats together. What do they make? No staging. Just the real meal after the performance.',cta:'CTA: Poll — "Would you eat this staff meal or stick to the menu?"'},
+];
+
+const KITCHEN_MOMENTS=[
+  {lbl:'Pre-service ritual',t:'The team briefing — 5:30pm',b:'Every service starts with a briefing. Chef walks the team through the menu, the specials, the VIP tables. Show 20 seconds of this. The energy in that room is the content.',cta:'"This happens before every single service. You just never see it."'},
+  {lbl:'The taste test',t:'Every dish gets tasted before it goes out',b:'Chef tastes from the pot. Adjusts. Tastes again. Show the 10 seconds that determine what arrives at your table. The action is self-explanatory.',cta:'"Every dish that reaches you has been through this. That\'s the standard."'},
+  {lbl:'The hour before',t:'4am — the kitchen nobody sees',b:'The first person arrives. The kitchen is empty and clean. Everything that will happen in 14 hours begins now. One slow pan. Ambient sound. No text.',cta:'"Post at 7am. No caption. Just the story."'},
+  {lbl:'Mise en place',t:'Everything in its place before the first guest arrives',b:'The organised chaos of mise en place. Every sauce in its container. Every garnish counted. An overhead shot of a prep station at full readiness is one of the most satisfying images in food content.',cta:'CTA: Emoji slider — "How satisfying is this level of organisation to you?"'},
+  {lbl:'Supplier moment',t:'When the ingredients arrive',b:'The delivery truck. The crates. Chef checking produce with the supplier. "This came from [place] this morning." Real sourcing, real trust.',cta:'CTA: "Which dish do you think this ends up in? Guess in the replies."'},
+  {lbl:'Close of service',t:'The kitchen after the last table leaves',b:'Clean stations. Satisfied exhaustion. Team wiping down. The contrast between the noise of service and the silence of close is one of the most emotionally resonant stories you can tell.',cta:'"This is what the end of a perfect night looks like."'},
+];
+
+const FLOOR_MOMENTS=[
+  {lbl:'Service detail',t:'The table being set — the details nobody notices',b:'Everything placed with intention. The napkin fold. The cutlery angle. The candle lit. A slow close-up of each element. No narration. This content speaks to women who care about detail.',cta:'CTA: "The table is set. Now it needs you in it. Link in bio."'},
+  {lbl:'Service knowledge',t:'"What our floor team knows that most people don\'t"',b:'A floor staff member shares one insider piece of knowledge — about a dish, a table, a time of day. 20 seconds on camera. Positions the team as genuine experts.',cta:'CTA: "Ask our floor team anything — Q&A open now."'},
+  {lbl:'Guest connection',t:'The moment a regular walks in',b:'With permission — capture the moment a regular guest arrives and the team knows their name, their table, their usual order. That recognition is the heart of Eleven Tribes.',cta:'CTA: "This is what becomes of a first visit."'},
+];
+
+const SERIES=[
+  {nm:'Nation of the week',freq:'Every Wednesday',d:'One nation. One dish. One story. Three slides every Wednesday. Builds into an 11-week cultural archive that lives in your Highlights.',eps:['Slide 1: The nation — who they are, where they\'re from, what their food represents','Slide 2: Chef on camera — "Here\'s how we honour this nation\'s food on our menu"','Slide 3: The dish on the table. CTA: "Come experience this nation\'s table."']},
+  {nm:'From the kitchen to the table',freq:'Every Tuesday',d:'Chef + Mbali, one dish, every week. Shows the full arc — from how it\'s made to how it\'s received. The most shareable series on the account.',eps:['Slide 1: Chef: "This dish — here\'s why we make it this way"','Slide 2: Mbali: "Here\'s how I describe it to guests when it arrives"','Slide 3: The dish leaving the kitchen. No words. CTA: booking link.']},
+  {nm:'Team Tuesday',freq:'Every Tuesday',d:'One team member. One question. 30 seconds on camera. The same question rotates monthly. By month 3 your audience knows and loves the full cast.',eps:['Month 1: "What\'s the best thing that happens at your station each service?"','Month 2: "What do guests never notice but should?"','Month 3: "Which dish on the menu do you love watching go out?"']},
+  {nm:'Did you know? — SA food facts',freq:'Every Thursday',d:'One fact. One image. One reply prompt. Educational, saveable, shareable. Builds Eleven Tribes\' authority as the home of South African culinary culture.',eps:['Format: "Most people don\'t know that [fact]…" — text overlay on a dish or ingredient','Follow-up: Reply prompt or quiz sticker: "Did you know this? Be honest."','Archive: Save all to a dedicated Highlight: "SA Food Facts"']},
+  {nm:'The 5am kitchen',freq:'Every Monday',d:'One short video. No talking. Just the kitchen waking up. Posted at 7am. Meditative, atmospheric, unmistakably Eleven Tribes.',eps:['Week 1: The empty kitchen at 4am — one slow pan, ambient sound','Week 2: The first delivery arriving — crates being unloaded','Week 3: Mise en place building — close-ups, no narration','Week 4: The kitchen at full readiness — one minute before doors open']},
+  {nm:'The Sunday table',freq:'Every Sunday',d:'A single story every Sunday. One image. One table in natural light. One line of text. The most saved and shared series because it\'s the softest thing on her feed all week.',eps:['Format: Single image — one table, natural light, Zimbali backdrop','Text: One line only: "Sunday at Eleven Tribes." or "[season] at Zimbali."','Goal: Saves. Shares. Profile visits. Long-game brand building.']},
+];
+
+const RHYTHM=[
+  {day:'Monday',en:'New week, warm start',slots:[{n:'Story 1',t:'Kitchen coming alive — ambient sound, slow pan. No talking. Posted before 8am.'},{n:'Story 2',t:'"What\'s on this week" — specials or events teaser. Countdown sticker if there\'s an event.'},{n:'Story 3',t:'This or That poll — cultural edition. Kick off weekly engagement early.'}]},
+  {day:'Tuesday',en:'Behind the curtain',slots:[{n:'Story 1',t:'BTS — prep, delivery, something tactile and unscripted. Raw over polished.'},{n:'Story 2',t:'Team feature — 30 seconds with a chef or front-of-house. Their voice, not yours.'}]},
+  {day:'Wednesday',en:'Teach something',slots:[{n:'Story 1',t:'Nation of the week — the cultural story behind one dish. 3-slide arc.'},{n:'Story 2',t:'Q&A sticker open — "Ask our chef about the [nation] influence on our menu."'},{n:'Story 3',t:'Answer 3 questions from last week\'s Q&A. Builds the habit of checking back.'}]},
+  {day:'Thursday',en:'Pre-weekend hype',slots:[{n:'Story 1',t:'"This weekend at Eleven Tribes…" Reservation urgency. Use scarcity honestly.'},{n:'Story 2',t:'Vibe poll — "Your Saturday night mood?" Both options point back to a table.'},{n:'Story 3',t:'Dish of the week close-up — trending audio, no caption. Just the food.'}]},
+  {day:'Friday',en:'We\'re ready for you',slots:[{n:'Story 1',t:'"Tonight\'s table is set." Atmosphere shot at golden hour. Beautiful and moody.'},{n:'Story 2',t:'Repost a guest story or UGC. Social proof with a personal text overlay.'},{n:'Story 3',t:'Last-minute table CTA — "One table left at 7:30. DM us TONIGHT."'}]},
+  {day:'Saturday',en:'Live service energy',slots:[{n:'Story 1',t:'In-service — candid, real, in the moment. Don\'t over-produce Saturday.'},{n:'Story 2',t:'Dish going out — plating moment, chef\'s hands. Emoji slider: "rate this plate."'},{n:'Story 3',t:'Late-night closing shot. Atmosphere after service. Makes people wish they were there.'}]},
+  {day:'Sunday',en:'Slow and beautiful',slots:[{n:'Story 1',t:'Single table in natural light. No text. "Sunday at Eleven Tribes."'},{n:'Story 2',t:'This week\'s cultural story wrap-up — one final fact from the nation featured.'},{n:'Story 3',t:'Tease next week — "Something new is coming…" Countdown sticker.'}]},
+];
+
+const CAPS=[
+  {t:'cultural',txt:'This dish didn\'t start in our kitchen. It started in someone\'s grandmother\'s home, in a village, decades before Eleven Tribes existed. We just gave it a table worthy of the story. Come find out which nation tonight. Link in bio.'},
+  {t:'cultural',txt:'11 nations. 11 stories. 11 reasons to sit at this table. Tonight we\'re telling the one from the [Nation] people — and it involves an ingredient most people have never tasted. Which nation are you most curious about? Drop it in the comments.'},
+  {t:'cultural',txt:'Food is never just food. It\'s memory. It\'s migration. It\'s someone\'s grandmother deciding that this spice belongs here and not there. At Eleven Tribes, we honour that. Every single plate. Tag someone who needs to eat here.'},
+  {t:'cultural',txt:'We didn\'t invent these dishes. We were trusted with them. There\'s a difference — and that difference is what you taste when you sit at this table. Link in bio.'},
+  {t:'bts',txt:'3am. The kitchen is empty. By 6pm, every surface will be in use. This is the part you never see — and it\'s the part that makes everything else possible. Come see the result tonight. Link in bio.'},
+  {t:'bts',txt:'We tested this dish 11 times before it made the menu. Time 9 was when we finally stopped second-guessing. Come find out if you agree. DM us to book your table.'},
+  {t:'bts',txt:'This ingredient arrived from [place] this morning. By this evening it\'ll be on your plate in a form you\'d never expect. That\'s what happens when a kitchen takes sourcing this seriously. Which dish do you think it ends up in? Guess below.'},
+  {t:'booking',txt:'Sunday lunch at Zimbali looks exactly like this. Table by the trees. A dish from the north. Wine from the Cape. You deserve this. Link in bio before the week starts without you.'},
+  {t:'booking',txt:'There are 4 tables left this Friday. We don\'t say this to pressure you. We say it because you told us you\'ve been meaning to come. Now\'s the time. DM us your preferred time and we\'ll sort the rest.'},
+  {t:'booking',txt:'Some tables at Eleven Tribes are better than others. You should know which one to ask for. DM us the word TABLE and we\'ll tell you the insider secret. Then let\'s get you booked.'},
+  {t:'booking',txt:'Girls\' night should look like this. A table above the trees. 11 nations worth of dishes to argue over. No one cooking. No one cleaning. Just the experience. Tag the group. Book the table. Link in bio.'},
+  {t:'food',txt:'This plate took 72 hours to make. You\'ll finish it in 8 minutes. We promise that\'s exactly the ratio it should be. Link in bio.'},
+  {t:'food',txt:'First time at Eleven Tribes? Here\'s what you order: [Dish 1]. [Dish 2]. And whatever the chef calls out as their current obsession. Save this. You\'ll thank us later.'},
+  {t:'food',txt:'The season changes. The menu does too. This dish exists only in [month] — because the ingredient that makes it possible only grows in [month]. That\'s how it should be. Come now or wait until next year. Link in bio.'},
+  {t:'food',txt:'There\'s a dish on our menu that most first-timers skip. It\'s always the one they tell us they wish they\'d ordered. We\'re telling you now so you don\'t make the same mistake. DM us and we\'ll tell you which one.'},
+  {t:'place',txt:'There\'s a window between 5pm and 7pm at Zimbali when the light turns everything gold. We designed the dinner service around it. Come early enough to watch it happen. Link in bio.'},
+  {t:'place',txt:'Other restaurants have views. This is different. This is the canopy of Zimbali, the Indian Ocean somewhere in the distance, and a plate of food that tells you exactly where you are. We\'re just the host. Tap the link.'},
+  {t:'place',txt:'There\'s one table at Eleven Tribes that most people don\'t know to ask for. DM us TABLE and we\'ll make sure it\'s yours. You\'re welcome.'},
+  {t:'poll',txt:'We have a question and we need an honest answer. Is tonight a [Option A] night or a [Option B] night? Poll is live. Your answer determines what we tease tomorrow.'},
+  {t:'poll',txt:'Settle the debate: [Option A] vs [Option B]. We\'re not judging. But we are counting. Poll closes at midnight. Winner gets featured tomorrow — along with a very strong opinion from our chef.'},
+];
+const CAP_TYPES=[{k:'all',l:'All'},{k:'cultural',l:'Cultural moments'},{k:'bts',l:'Behind the scenes'},{k:'booking',l:'Booking CTAs'},{k:'food',l:'Food'},{k:'place',l:'The place'},{k:'poll',l:'Poll stories'}];
+const CAP_LABELS={cultural:'cultural moment',bts:'behind the scenes',booking:'booking CTA',food:'food',place:'the place',poll:'poll story'};
+
+const DM_DATA=[
+  {t:'Comment-to-DM automation — your 24/7 bookings engine',tag:'Set up once, runs forever',b:'When someone comments a keyword ("TRIBE", "BOOK", "TABLE", "MENU") on a post or story, an automated DM fires back instantly with a booking link or specials menu. 88–90% of these DMs get opened. You capture every person who was ready to act.',ex:'"DM us the word TRIBE and we\'ll send you this week\'s chef\'s special menu." → Auto-reply sends menu + booking link in under 10 seconds.'},
+  {t:'Story reply automation — design every story for the reply',tag:'Highest algo signal available',b:'Every story should have a reply trigger built in. A question, a "DM us X", a "reply and tell us." Each story reply signals to IG that this account has an engaged, loyal audience — which boosts ALL your content distribution.',ex:'"What does your perfect Sunday look like? Reply and tell us." → Collect replies → Respond to 5–10 manually → IG reads this as a high relationship signal.'},
+  {t:'Broadcast Channel — your inner circle list',tag:'Launch at 2,000 followers',b:'A one-to-many DM thread. Followers opt in. You drop exclusive content — first access to new menu items, Chef\'s Table announcements, sold-out dish alerts. They receive it in their DM inbox, not their feed. Open rates are dramatically higher than stories.',ex:'"Join our Broadcast Channel for first access to the winter menu before anyone else. Link in our bio."'},
+  {t:'Close Friends stories — the VIP layer',tag:'Drives algo signal for all content',b:'Post weekly Close Friends stories for your most engaged followers. Accounts with high Close Friends activity are interpreted by IG as having deeply loyal audiences — which boosts organic feed distribution for those accounts.',ex:'"You\'re on our Close Friends list — meaning you see this 24 hours before anyone else. New dish drops tomorrow."'},
+  {t:'Instagram Notes — 60-character inbox touchpoint',tag:'Appears top of DM inbox for 24h',b:'Notes appear at the top of your followers\' DM inbox for 24 hours. Short, emoji-friendly, personal. Use them to tease, prompt a DM, or announce something.',ex:'"Sold out 3 nights running. One table left this Sunday."'},
+  {t:'The DM reply habit — respond in the first hour',tag:'Critical for algo ranking',b:'Responding to every DM in the first hour signals to IG that this account has active, meaningful relationships. Build a 20-minute response window into your morning routine. Use saved reply templates for common questions.',ex:'Saved templates: hours, parking, dress code, booking link, menu link, private events enquiry.'},
+];
+
+const MONTHLY_DATA=[
+  {wk:'Week 1',th:'New dish or cultural deep-dive',li:['Announce one new dish or seasonal special','Full cultural story of its nation of origin','Chef reveals the development process','Countdown to the week\'s service','Booking CTA on Thursday and Friday']},
+  {wk:'Week 2',th:'People and the team',li:['Chef profile — talking head, unscripted','Supplier story — where it comes from','Team ritual before service','"A day off" — what the chef eats','Reply prompt: "Ask the team anything"']},
+  {wk:'Week 3',th:'Education and culture series',li:['Nation of the week — 3-day arc','Quiz stickers across the week','Did you know? Cultural food facts','Comparison: same ingredient, different nation','Q&A: cultural questions only']},
+  {wk:'Week 4',th:'Community and UGC celebration',li:['Repost best guest tags from the month','Add Yours chain: "Your Eleven Tribes moment"','Caption this — best caption wins','Community poll — which nation next month?','Tease next month\'s new dish or theme']},
+];
+
+const TOOLS_DATA=[
+  {nm:'ManyChat',use:'DM automation',b:'Set up keyword triggers on stories and posts. When someone DMs "TRIBE" or comments "BOOK", an automated reply fires in seconds with your booking link or menu. Starts at ~R280/month.'},
+  {nm:'CreatorFlow',use:'DM automation (alternative)',b:'Flat-rate DM automation. Easier to set up for single-location restaurants. 5,000 DMs/month on Pro plan. About R270/month.'},
+  {nm:'Later',use:'Scheduling and analytics',b:'Schedule stories, reels, and posts in advance. The link-in-bio tool turns your IG into a mini-website. Analytics show which stories drive the most profile visits and DMs.'},
+  {nm:'CapCut',use:'Story and Reel video editing',b:'Free. Most restaurant creators use this for trending audio cuts, text overlays, and fast-cut edits. Templates for food content are built in. Learn 3–4 formats and you\'re set.'},
+  {nm:'Canva',use:'Story design and templates',b:'For text-forward story slides, cultural infographics, and poll overlays. Build a set of Eleven Tribes branded templates once — use them for months.'},
+  {nm:'Metricool',use:'Analytics and scheduling',b:'Tracks story views, DM triggers, profile visits, and link clicks. Helps you identify which pillar and format performs best so you can double down on what works.'},
+  {nm:'Broadcast Channels',use:'VIP audience list (IG native)',b:'Free. Built into IG. Launch at 2,000+ followers. Your inner circle gets menu drops, Chef\'s Table alerts, and sold-out notices before anyone else.'},
+  {nm:'Inro',use:'Story automation and segmentation',b:'Advanced: automates replies to story interactions. If someone replies to a story, a DM sequence fires automatically. Pairs with Close Friends for segmented content delivery.'},
+];
+
+// ---- RENDER ----
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e;}
+function append(id,elem){document.getElementById(id).appendChild(elem);}
+
+function buildStats(){STATS.forEach(s=>{const c=el('div','stat-card');c.innerHTML=`<span class="stat-num">${s.n}</span><span class="stat-lbl">${s.l}</span>`;append('stat-grid',c);});}
+function buildRules(){RULES.forEach(r=>{const c=el('div','rule-card');c.innerHTML=`<p class="rule-n">${r.n}</p><p class="rule-t">${r.t}</p><p class="rule-b">${r.b}</p>`;append('rule-grid',c);});}
+
+function buildIdeaFilters(){
+  const f=document.getElementById('idea-filter');
+  IDEA_PILLARS.forEach(p=>{
+    const b=el('button','fb'+(p.k==='all'?' on':''),p.l);
+    b.onclick=()=>{document.querySelectorAll('#idea-filter .fb').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.idea-card').forEach(c=>{c.classList.toggle('hide',p.k!=='all'&&c.dataset.p!==p.k);});};
+    f.appendChild(b);
+  });
+}
+function buildIdeas(){IDEAS.forEach(d=>{const c=el('div','idea-card');c.dataset.p=d.p;c.innerHTML=`<p class="idea-p">${PILLAR_LABELS[d.p]||d.p}</p><p class="idea-t">${d.t}</p><p class="idea-h">${d.h}</p><span class="idea-fmt">${d.f}</span><p class="idea-cta"><strong>CTA:</strong> ${d.c.replace('CTA: ','')}</p>`;append('idea-grid',c);});}
+
+function buildPlaySection(data,containerId){
+  data.forEach(pg=>{
+    const wrap=el('div','play-group');
+    const hdr=el('div','pg-header');
+    hdr.innerHTML=`<div><p class="pg-title">${pg.title}</p><p class="pg-desc">${pg.desc}</p></div><span class="pg-tag">${pg.tag}</span>`;
+    wrap.appendChild(hdr);
+    const grid=el('div','topic-grid');
+    pg.groups.forEach(g=>{
+      const card=el('div','topic-card');
+      card.innerHTML=`<p class="topic-lbl">${g.lbl}</p>${g.items.map(i=>`<p class="topic-item">${i}</p>`).join('')}`;
+      grid.appendChild(card);
+    });
+    wrap.appendChild(grid);
+    document.getElementById(containerId).appendChild(wrap);
+  });
+}
+
+function buildRhythm(){RHYTHM.forEach(d=>{const row=el('div','day-row');row.innerHTML=`<div><p class="day-lbl">${d.day}</p><p class="day-en">${d.en}</p></div><div class="day-slots">${d.slots.map(s=>`<div class="slot"><p class="slot-n">${s.n}</p><p class="slot-t">${s.t}</p></div>`).join('')}</div>`;append('rhythm-grid',row);});}
+
+function buildCapFilters(){
+  const f=document.getElementById('cap-filter');
+  CAP_TYPES.forEach(ct=>{
+    const b=el('button','fb'+(ct.k==='all'?' on':''),ct.l);
+    b.onclick=()=>{document.querySelectorAll('#cap-filter .fb').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.cap-card').forEach(c=>{c.classList.toggle('hide',ct.k!=='all'&&c.dataset.t!==ct.k);});};
+    f.appendChild(b);
+  });
+}
+function buildCaps(){
+  CAPS.forEach(c=>{
+    const d=el('div','cap-card');d.dataset.t=c.t;
+    const safe=c.txt.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    d.innerHTML=`<p class="cap-type">${CAP_LABELS[c.t]||c.t}</p><p class="cap-txt">${c.txt}</p><button class="copy-btn" onclick="doCopy(this,'${safe}')">Copy</button>`;
+    append('cap-list',d);
+  });
+}
+function doCopy(btn,txt){navigator.clipboard.writeText(txt).then(()=>{btn.textContent='Copied';btn.classList.add('done');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('done');},2000);});}
+
+function buildDM(){DM_DATA.forEach(d=>{const c=el('div','dm-card');c.innerHTML=`<p class="dm-t">${d.t}</p><span class="dm-tag">${d.tag}</span><p class="dm-b">${d.b}</p><div class="dm-ex">${d.ex}</div>`;append('dm-list',c);});}
+function buildMonthly(){MONTHLY_DATA.forEach(w=>{const c=el('div','month-card');c.innerHTML=`<p class="month-wk">${w.wk}</p><p class="month-th">${w.th}</p><ul class="month-li">${w.li.map(i=>`<li>${i}</li>`).join('')}</ul>`;append('monthly-grid',c);});}
+function buildTools(){TOOLS_DATA.forEach(t=>{const c=el('div','tool-card');c.innerHTML=`<p class="tool-nm">${t.nm}</p><span class="tool-use">${t.use}</span><p class="tool-b">${t.b}</p>`;append('tool-grid',c);});}
+
+function buildPersons(){PERSONS.forEach(p=>{const c=el('div','person-card');c.innerHTML=`<div class="person-hdr"><div class="person-av">${p.av}</div><div><p class="person-nm">${p.nm}</p><p class="person-rl">${p.rl}</p></div></div><div class="person-body">${p.ideas.map(i=>`<div class="pidea"><p class="pidea-t">${i.t}</p><p class="pidea-h">${i.h}</p></div>`).join('')}</div>`;append('person-grid',c);});}
+function buildMoments(data,id){data.forEach(m=>{const c=el('div','moment-card');c.innerHTML=`<p class="moment-lbl">${m.lbl}</p><p class="moment-t">${m.t}</p><p class="moment-b">${m.b}</p><p class="moment-cta"><strong>CTA:</strong> ${m.cta.replace('CTA: ','')}</p>`;append(id,c);});}
+function buildScripts(){JOINT_SCRIPTS.forEach(s=>{const c=el('div','script-card');c.innerHTML=`<p class="script-lbl">${s.lbl}</p><p class="script-t">${s.t}</p><p class="script-lines">${s.lines.replace(/\n/g,'<br>')}</p><p class="script-note">${s.note}</p>`;append('joint-scripts',c);});}
+function buildSeries(){SERIES.forEach(s=>{const c=el('div','series-card');c.innerHTML=`<div class="series-top"><p class="series-nm">${s.nm}</p><span class="series-freq">${s.freq}</span></div><p class="series-d">${s.d}</p><div class="series-eps">${s.eps.map(e=>`<p class="series-ep">${e}</p>`).join('')}</div>`;append('series-grid',c);});}
+
+function showTab(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn)btn.classList.add('active');
+}
+
+buildStats();buildRules();
+buildIdeaFilters();buildIdeas();
+buildPlaySection(POLLS_DATA,'polls-content');
+buildPlaySection(QA_DATA,'qa-content');
+buildPlaySection(SLIDERS_DATA,'sliders-content');
+buildPlaySection(QUIZ_DATA,'quizzes-content');
+buildPlaySection(COUNTDOWN_DATA,'countdowns-content');
+buildPlaySection(ADDYOURS_DATA,'addyours-content');
+buildPersons();
+buildMoments(CHEF_MOMENTS,'chef-moments');
+buildMoments(MBALI_MOMENTS,'mbali-moments');
+buildScripts();
+buildMoments(TEAM_MOMENTS,'team-moments');
+buildMoments(KITCHEN_MOMENTS,'kitchen-moments');
+buildMoments(FLOOR_MOMENTS,'floor-moments');
+buildSeries();
+buildRhythm();
+buildCapFilters();buildCaps();
+buildDM();buildMonthly();buildTools();
+</script>
+</body>
+</html>
